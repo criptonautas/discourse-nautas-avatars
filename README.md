@@ -21,6 +21,8 @@ server-side (no browser, no canvas, no calls to any third-party avatar API).
 - `size`: integer 16–512. Anything else → 400.
 - `username`: URL-decoded, max 60 chars, used only as the hash/seed (never logged). Anything else → 400.
 - Any other path, or a trailing slash → 404. Non-GET/HEAD → 405.
+- Served with a one-year `immutable` cache, `nosniff` and a `Content-Security-Policy`
+  (`default-src 'none'`) so an SVG opened directly can't run scripts or load anything.
 - Colours from the brand Color System v0.3: the glyph in one of `#462C6D`, `#B24B38`,
   `#1F7A5C`, on paper `#E8E6E1`, lavender `#EFEAF6`, or the accent itself under a paper
   glyph — 9 colourings, evenly spread, so two posters in a thread rarely match.

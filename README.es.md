@@ -22,6 +22,8 @@ servidor (sin navegador, sin canvas, sin llamadas a ninguna API de avatares de t
 - `size`: entero entre 16 y 512. Cualquier otro valor → 400.
 - `username`: decodificado de la URL, máximo 60 caracteres, usado solo como hash/semilla (nunca se registra). Cualquier otro valor → 400.
 - Cualquier otra ruta, o una barra final → 404. Métodos distintos de GET/HEAD → 405.
+- Se sirve con caché `immutable` de un año, `nosniff` y una `Content-Security-Policy`
+  (`default-src 'none'`) para que un SVG abierto directamente no ejecute scripts ni cargue nada.
 - Colores del Color System v0.3 de la marca: el glifo en `#462C6D`, `#B24B38` o
   `#1F7A5C`, sobre papel `#E8E6E1`, lavanda `#EFEAF6`, o el propio acento bajo un glifo
   papel: 9 combinaciones repartidas de forma pareja, así dos personas en un mismo hilo
